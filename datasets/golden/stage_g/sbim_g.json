@@ -1,0 +1,773 @@
+{
+ "schema_version": "1.0",
+ "suite": "sbim_g",
+ "spec": "specifications/06-risk/xva-framework.md",
+ "spec_version": "1.0.0",
+ "generator": "oracle/python/gen_stage_g_w4b.py",
+ "reviewer": "none: self-assessment; no second review (owner decision 2026-11-18)",
+ "cases": [
+  {
+   "case_id": "sbim_g-0001",
+   "operation": "xva.sbim.ir_delta",
+   "inputs": {
+    "sensitivities": [
+     1000.0,
+     -500.0,
+     2500.0,
+     4000.0,
+     -1200.0,
+     300.0
+    ],
+    "risk_weights": [
+     10.0,
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0
+    ],
+    "correlations": [
+     [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5
+     ],
+     [
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6
+     ],
+     [
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7
+     ],
+     [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8
+     ],
+     [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9
+     ],
+     [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+     ]
+    ],
+    "concentration_threshold": 1000000000.0
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "weighted_sensitivities": [
+      10000.0,
+      -10000.0,
+      75000.0,
+      160000.0,
+      -60000.0,
+      18000.0
+     ],
+     "concentration_factor": 1.0,
+     "margin": 190937.1624383268
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "mpmath-50"
+   ],
+   "tags": [
+    "xva",
+    "sbim",
+    "placeholder weights",
+    "synthetic"
+   ],
+   "description": "mixed signs, below concentration",
+   "tolerance_limit": {
+    "absolute": 1e-09,
+    "relative": 1e-12,
+    "reason": "sums of products of the inputs"
+   }
+  },
+  {
+   "case_id": "sbim_g-0002",
+   "operation": "xva.sbim.ir_delta",
+   "inputs": {
+    "sensitivities": [
+     0.0,
+     0.0,
+     10000.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "risk_weights": [
+     10.0,
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0
+    ],
+    "correlations": [
+     [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5
+     ],
+     [
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6
+     ],
+     [
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7
+     ],
+     [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8
+     ],
+     [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9
+     ],
+     [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+     ]
+    ],
+    "concentration_threshold": 1000000000.0
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "weighted_sensitivities": [
+      0.0,
+      0.0,
+      300000.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "concentration_factor": 1.0,
+     "margin": 300000.0
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "mpmath-50"
+   ],
+   "tags": [
+    "xva",
+    "sbim",
+    "placeholder weights",
+    "synthetic"
+   ],
+   "description": "one bucket: margin = RW x s",
+   "tolerance_limit": {
+    "absolute": 1e-09,
+    "relative": 1e-12,
+    "reason": "sums of products of the inputs"
+   }
+  },
+  {
+   "case_id": "sbim_g-0003",
+   "operation": "xva.sbim.ir_delta",
+   "inputs": {
+    "sensitivities": [
+     1000000.0,
+     1000000.0,
+     1000000.0,
+     1000000.0,
+     1000000.0,
+     1000000.0
+    ],
+    "risk_weights": [
+     10.0,
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0
+    ],
+    "correlations": [
+     [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5
+     ],
+     [
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6
+     ],
+     [
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7
+     ],
+     [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8
+     ],
+     [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9
+     ],
+     [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+     ]
+    ],
+    "concentration_threshold": 1000000.0
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "weighted_sensitivities": [
+      24494897.42783178,
+      48989794.85566356,
+      73484692.28349534,
+      97979589.71132712,
+      122474487.1391589,
+      146969384.56699067
+     ],
+     "concentration_factor": 2.449489742783178,
+     "margin": 470021276.11417764
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "mpmath-50"
+   ],
+   "tags": [
+    "xva",
+    "sbim",
+    "placeholder weights",
+    "synthetic"
+   ],
+   "description": "concentration factor sqrt(6)",
+   "tolerance_limit": {
+    "absolute": 1e-09,
+    "relative": 1e-12,
+    "reason": "sums of products of the inputs"
+   }
+  },
+  {
+   "case_id": "sbim_g-0004",
+   "operation": "xva.sbim.ir_delta",
+   "inputs": {
+    "sensitivities": [
+     1000.0,
+     -1000.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "risk_weights": [
+     100.0,
+     100.0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "correlations": [
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "concentration_threshold": 1000000000.0
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "weighted_sensitivities": [
+      100000.0,
+      -100000.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "concentration_factor": 1.0,
+     "margin": 0.0
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "mpmath-50"
+   ],
+   "tags": [
+    "xva",
+    "sbim",
+    "placeholder weights",
+    "synthetic"
+   ],
+   "description": "perfect correlation hedge: margin 0",
+   "tolerance_limit": {
+    "absolute": 1e-09,
+    "relative": 1e-12,
+    "reason": "sums of products of the inputs"
+   }
+  },
+  {
+   "case_id": "sbim_g-0005",
+   "operation": "xva.sbim.ir_delta",
+   "inputs": {
+    "sensitivities": [
+     1000.0,
+     -500.0,
+     2500.0,
+     4000.0,
+     -1200.0,
+     300.0
+    ],
+    "risk_weights": [
+     10.0,
+     20.0,
+     30.0,
+     40.0,
+     50.0
+    ],
+    "correlations": [
+     [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5
+     ],
+     [
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6
+     ],
+     [
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7
+     ],
+     [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8
+     ],
+     [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9
+     ],
+     [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+     ]
+    ],
+    "concentration_threshold": 1000000000.0
+   },
+   "expected": {
+    "status": "error",
+    "error_code": "E_INPUT"
+   },
+   "tolerance_class": "date_and_convention",
+   "verified_by": [
+    "hand"
+   ],
+   "tags": [
+    "invalid",
+    "xva",
+    "synthetic"
+   ],
+   "description": "length mismatch"
+  },
+  {
+   "case_id": "sbim_g-0006",
+   "operation": "xva.sbim.ir_delta",
+   "inputs": {
+    "sensitivities": [
+     1000.0,
+     -500.0,
+     2500.0,
+     4000.0,
+     -1200.0,
+     300.0
+    ],
+    "risk_weights": [
+     10.0,
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0
+    ],
+    "correlations": [
+     [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5
+     ],
+     [
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6
+     ],
+     [
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7
+     ],
+     [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8
+     ],
+     [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9
+     ],
+     [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+     ]
+    ],
+    "concentration_threshold": 0.0
+   },
+   "expected": {
+    "status": "error",
+    "error_code": "E_DOMAIN"
+   },
+   "tolerance_class": "date_and_convention",
+   "verified_by": [
+    "hand"
+   ],
+   "tags": [
+    "invalid",
+    "xva",
+    "synthetic"
+   ],
+   "description": "threshold 0"
+  },
+  {
+   "case_id": "sbim_g-0007",
+   "operation": "xva.sbim.ir_delta",
+   "inputs": {
+    "sensitivities": [
+     1000.0,
+     -500.0,
+     2500.0,
+     4000.0,
+     -1200.0,
+     300.0
+    ],
+    "risk_weights": [
+     10.0,
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0
+    ],
+    "correlations": [
+     [
+      1.0,
+      1.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6
+     ],
+     [
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7
+     ],
+     [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8
+     ],
+     [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9
+     ],
+     [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+     ]
+    ],
+    "concentration_threshold": 1000000000.0
+   },
+   "expected": {
+    "status": "error",
+    "error_code": "E_DOMAIN"
+   },
+   "tolerance_class": "date_and_convention",
+   "verified_by": [
+    "hand"
+   ],
+   "tags": [
+    "invalid",
+    "xva",
+    "synthetic"
+   ],
+   "description": "correlation above 1"
+  },
+  {
+   "case_id": "sbim_g-0008",
+   "operation": "xva.sbim.ir_delta",
+   "inputs": {
+    "sensitivities": [
+     1000.0,
+     -500.0,
+     2500.0,
+     4000.0,
+     -1200.0,
+     300.0
+    ],
+    "risk_weights": [
+     -1.0,
+     20.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0
+    ],
+    "correlations": [
+     [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5
+     ],
+     [
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6
+     ],
+     [
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8,
+      0.7
+     ],
+     [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9,
+      0.8
+     ],
+     [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      0.9
+     ],
+     [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+     ]
+    ],
+    "concentration_threshold": 1000000000.0
+   },
+   "expected": {
+    "status": "error",
+    "error_code": "E_DOMAIN"
+   },
+   "tolerance_class": "date_and_convention",
+   "verified_by": [
+    "hand"
+   ],
+   "tags": [
+    "invalid",
+    "xva",
+    "synthetic"
+   ],
+   "description": "negative risk weight"
+  }
+ ]
+}

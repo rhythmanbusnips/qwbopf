@@ -1,0 +1,449 @@
+{
+ "schema_version": "1.0",
+ "suite": "inc_k",
+ "spec": "specifications/02-curves/incremental-update.md",
+ "spec_version": "1.0.0",
+ "generator": "oracle/python/gen_stage_k_w1.py",
+ "reviewer": "none: self-assessment; no second review (owner decision 2026-11-18)",
+ "cases": [
+  {
+   "case_id": "inc_k-0001",
+   "operation": "curve.bootstrap.par_annual",
+   "inputs": {
+    "quotes": [
+     0.02,
+     0.025,
+     0.03
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "discount_factors": [
+      0.9803921568627451,
+      0.9516977522716403,
+      0.9145993230349209
+     ]
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "hand",
+    "mpmath 50 digits",
+    "blind re-derivation DR-H2 2026-11-18 (program/STAGE_K_BLIND_W1.md): MATCH"
+   ],
+   "tags": [
+    "stage_k",
+    "curves",
+    "incremental",
+    "synthetic"
+   ],
+   "description": "base quotes; P_k = (1 - S_k sum P_i) / (1 + S_k)",
+   "tolerance_limit": {
+    "absolute": 1e-15,
+    "relative": 0.0
+   }
+  },
+  {
+   "case_id": "inc_k-0002",
+   "operation": "curve.incremental.update",
+   "inputs": {
+    "previous_quotes": [
+     0.02,
+     0.025,
+     0.03
+    ],
+    "previous_discount_factors": [
+     0.9803921568627451,
+     0.9516977522716404,
+     0.9145993230349208
+    ],
+    "new_quotes": [
+     0.02,
+     0.026,
+     0.03
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "discount_factors": [
+      0.9803921568627451,
+      0.9498146237052326,
+      0.9146541714397677
+     ],
+     "first_changed_index": 1,
+     "recomputed": 2
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "hand",
+    "mpmath 50 digits",
+    "blind re-derivation DR-H2 2026-11-18 (program/STAGE_K_BLIND_W1.md): MATCH"
+   ],
+   "tags": [
+    "stage_k",
+    "curves",
+    "incremental",
+    "synthetic"
+   ],
+   "description": "second quote ticks: pillar 0 copied",
+   "output_classes": {
+    "first_changed_index": "date_and_convention",
+    "recomputed": "date_and_convention"
+   },
+   "tolerance_limit": {
+    "absolute": 1e-15,
+    "relative": 0.0
+   }
+  },
+  {
+   "case_id": "inc_k-0003",
+   "operation": "curve.incremental.update",
+   "inputs": {
+    "previous_quotes": [
+     0.02,
+     0.025,
+     0.03
+    ],
+    "previous_discount_factors": [
+     0.9803921568627451,
+     0.9516977522716404,
+     0.9145993230349208
+    ],
+    "new_quotes": [
+     0.02,
+     0.025,
+     0.031
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "discount_factors": [
+      0.9803921568627451,
+      0.9516977522716403,
+      0.9118382277563861
+     ],
+     "first_changed_index": 2,
+     "recomputed": 1
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "hand",
+    "mpmath 50 digits",
+    "blind re-derivation DR-H2 2026-11-18 (program/STAGE_K_BLIND_W1.md): MATCH"
+   ],
+   "tags": [
+    "stage_k",
+    "curves",
+    "incremental",
+    "synthetic"
+   ],
+   "description": "last quote ticks: first two copied",
+   "output_classes": {
+    "first_changed_index": "date_and_convention",
+    "recomputed": "date_and_convention"
+   },
+   "tolerance_limit": {
+    "absolute": 1e-15,
+    "relative": 0.0
+   }
+  },
+  {
+   "case_id": "inc_k-0004",
+   "operation": "curve.incremental.update",
+   "inputs": {
+    "previous_quotes": [
+     0.02,
+     0.025,
+     0.03
+    ],
+    "previous_discount_factors": [
+     0.9803921568627451,
+     0.9516977522716404,
+     0.9145993230349208
+    ],
+    "new_quotes": [
+     0.02,
+     0.025,
+     0.03
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "discount_factors": [
+      0.9803921568627451,
+      0.9516977522716403,
+      0.9145993230349209
+     ],
+     "first_changed_index": null,
+     "recomputed": 0
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "hand",
+    "mpmath 50 digits",
+    "blind re-derivation DR-H2 2026-11-18 (program/STAGE_K_BLIND_W1.md): MATCH"
+   ],
+   "tags": [
+    "stage_k",
+    "curves",
+    "incremental",
+    "synthetic"
+   ],
+   "description": "nothing changed: all copied",
+   "output_classes": {
+    "first_changed_index": "date_and_convention",
+    "recomputed": "date_and_convention"
+   },
+   "tolerance_limit": {
+    "absolute": 1e-15,
+    "relative": 0.0
+   }
+  },
+  {
+   "case_id": "inc_k-0005",
+   "operation": "curve.incremental.update",
+   "inputs": {
+    "previous_quotes": [
+     0.02,
+     0.025,
+     0.03
+    ],
+    "previous_discount_factors": [
+     0.9803921568627451,
+     0.9516977522716404,
+     0.9145993230349208
+    ],
+    "new_quotes": [
+     0.02,
+     0.025
+    ]
+   },
+   "expected": {
+    "status": "error",
+    "error_code": "E_INPUT"
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "hand",
+    "blind re-derivation DR-H2 2026-11-18 (program/STAGE_K_BLIND_W1.md): MATCH"
+   ],
+   "tags": [
+    "stage_k",
+    "curves",
+    "incremental",
+    "synthetic",
+    "error"
+   ],
+   "description": "lengths differ"
+  },
+  {
+   "case_id": "inc_k-0006",
+   "operation": "curve.incremental.update",
+   "inputs": {
+    "previous_quotes": [
+     0.02,
+     0.025,
+     0.03
+    ],
+    "previous_discount_factors": [
+     0.9803921568627451,
+     0.9516977522716404,
+     0.9145993230349209
+    ],
+    "new_quotes": [
+     0.02,
+     0.026,
+     0.03
+    ]
+   },
+   "expected": {
+    "status": "error",
+    "error_code": "E_INPUT"
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "hand",
+    "blind re-derivation DR-H2 2026-11-18 (program/STAGE_K_BLIND_W1.md): MATCH"
+   ],
+   "tags": [
+    "stage_k",
+    "curves",
+    "incremental",
+    "synthetic",
+    "error"
+   ],
+   "description": "stale cache: last factor one ulp above the bootstrap"
+  },
+  {
+   "case_id": "inc_k-0007",
+   "operation": "curve.incremental.update",
+   "inputs": {
+    "previous_quotes": [
+     0.047646,
+     0.042308,
+     0.042871,
+     0.036614,
+     0.058572,
+     0.050695,
+     0.015237,
+     0.059703,
+     0.026618,
+     0.051711
+    ],
+    "previous_discount_factors": [
+     0.9545208973260051,
+     0.9206646498692626,
+     0.8818050558565648,
+     0.8673002159529586,
+     0.7441326977751643,
+     0.7409788471600609,
+     0.908308144975652,
+     0.6046266071589944,
+     0.802369168127117,
+     0.585770248041184
+    ],
+    "new_quotes": [
+     0.047646,
+     0.042308,
+     0.042871,
+     0.036614,
+     0.058572,
+     0.050695,
+     0.015237,
+     0.059703,
+     0.026618,
+     0.052711
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "discount_factors": [
+      0.9545208973260052,
+      0.9206646498692627,
+      0.8818050558565649,
+      0.8673002159529586,
+      0.7441326977751644,
+      0.7409788471600609,
+      0.9083081449756519,
+      0.6046266071589944,
+      0.802369168127117,
+      0.578160869463167
+     ],
+     "first_changed_index": 9,
+     "recomputed": 1
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "hand",
+    "mpmath 50 digits",
+    "added by the audit-response lane 2026-11-19 (STAGE_K_R1_AUDIT_A.md; rulings KR-230 to KR-238): hand and oracle, not blind re-derived"
+   ],
+   "tags": [
+    "stage_k",
+    "curves",
+    "incremental",
+    "synthetic"
+   ],
+   "description": "KR-235(a): 10 seeded quotes whose fused-multiply-add bootstrap differs in 1 pillar(s): the cache must be the unfused bootstrap, bit for bit (cli-contract.md numeric rules)",
+   "output_classes": {
+    "first_changed_index": "date_and_convention",
+    "recomputed": "date_and_convention"
+   },
+   "tolerance_limit": {
+    "absolute": 1e-15,
+    "relative": 0.0
+   }
+  },
+  {
+   "case_id": "inc_k-0008",
+   "operation": "curve.incremental.update",
+   "inputs": {
+    "previous_quotes": [
+     0.013902,
+     0.028689,
+     0.055773,
+     0.010019,
+     0.02325,
+     0.041701,
+     0.048157,
+     0.00837,
+     0.032104,
+     0.012701
+    ],
+    "previous_discount_factors": [
+     0.9862886156650248,
+     0.9446046044092881,
+     0.8451705929558676,
+     0.9625428993486762,
+     0.8923307050448976,
+     0.774584337306014,
+     0.7057018069406382,
+     0.9409731138260944,
+     0.7495332620839184,
+     0.8896112752557676
+    ],
+    "new_quotes": [
+     0.013902,
+     0.028689,
+     0.055773,
+     0.010019,
+     0.02325,
+     0.041701,
+     0.048157,
+     0.00837,
+     0.032104,
+     0.013701000000000001
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "outputs": {
+     "discount_factors": [
+      0.9862886156650248,
+      0.9446046044092881,
+      0.8451705929558677,
+      0.9625428993486762,
+      0.8923307050448978,
+      0.774584337306014,
+      0.7057018069406382,
+      0.9409731138260943,
+      0.7495332620839182,
+      0.8810374046441808
+     ],
+     "first_changed_index": 9,
+     "recomputed": 1
+    }
+   },
+   "tolerance_class": "simple_analytic",
+   "verified_by": [
+    "hand",
+    "mpmath 50 digits",
+    "added by the audit-response lane 2026-11-19 (STAGE_K_R1_AUDIT_A.md; rulings KR-230 to KR-238): hand and oracle, not blind re-derived"
+   ],
+   "tags": [
+    "stage_k",
+    "curves",
+    "incremental",
+    "synthetic"
+   ],
+   "description": "KR-235(a): 10 seeded quotes whose fused-multiply-add bootstrap differs in 1 pillar(s): the cache must be the unfused bootstrap, bit for bit (cli-contract.md numeric rules)",
+   "output_classes": {
+    "first_changed_index": "date_and_convention",
+    "recomputed": "date_and_convention"
+   },
+   "tolerance_limit": {
+    "absolute": 1e-15,
+    "relative": 0.0
+   }
+  }
+ ]
+}

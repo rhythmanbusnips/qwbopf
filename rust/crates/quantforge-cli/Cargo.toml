@@ -1,0 +1,16 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "quantforge-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "quantforge"
+path = "src/main.rs"
+
+[dependencies]
+quantforge-core = { path = "../quantforge-core" }
+
+[lints]
+workspace = true

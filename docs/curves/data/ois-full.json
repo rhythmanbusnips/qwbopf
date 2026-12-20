@@ -1,0 +1,367 @@
+{
+ "meta": {
+  "commit": "8dddd58",
+  "date": "2026-11-07",
+  "reference_language": "python",
+  "tolerance": {
+   "curve": [
+    1e-10,
+    1e-08
+   ],
+   "risk": [
+    0.01,
+    1e-06
+   ]
+  },
+  "data": "synthetic",
+  "cli": {
+   "java": {
+    "language": "java",
+    "implementation_version": "0.4.0",
+    "contract_version": "1.0.0",
+    "toolchain": "JDK 25.0.5+8-LTS"
+   },
+   "cpp": {
+    "language": "cpp",
+    "implementation_version": "0.4.0",
+    "contract_version": "1.0.0",
+    "toolchain": "GCC 16.2.0"
+   },
+   "python": {
+    "language": "python",
+    "implementation_version": "0.4.0",
+    "contract_version": "1.0.0",
+    "toolchain": "CPython 3.15.2"
+   },
+   "rust": {
+    "language": "rust",
+    "implementation_version": "0.4.0",
+    "contract_version": "1.0.0",
+    "toolchain": "rustc 1.99.1"
+   }
+  },
+  "example_hashes": {
+   "estr_ois_d.json": "sha256:21b5b669de245aab1898dc4dc8197b48e10b1591304b9208ec523fb7a5902a22",
+   "real_sofr_compound_2022_10.json": "sha256:b04c94921bf0927fc246a51aee682bb1e5b03486e01081280f6aa5d3ae0724f9"
+  }
+ },
+ "inputs": {
+  "rates.ois.bootstrap": {
+   "convention": "ESTR",
+   "as_of": "2026-11-06",
+   "quotes": [
+    {
+     "tenor": "1W",
+     "rate": 0.022699999999999998
+    },
+    {
+     "tenor": "1M",
+     "rate": 0.022600000000000002
+    },
+    {
+     "tenor": "3M",
+     "rate": 0.0223
+    },
+    {
+     "tenor": "6M",
+     "rate": 0.021700000000000004
+    },
+    {
+     "tenor": "1Y",
+     "rate": 0.020500000000000004
+    },
+    {
+     "tenor": "2Y",
+     "rate": 0.019000000000000003
+    },
+    {
+     "tenor": "3Y",
+     "rate": 0.018500000000000003
+    },
+    {
+     "tenor": "5Y",
+     "rate": 0.019000000000000003
+    },
+    {
+     "tenor": "7Y",
+     "rate": 0.020000000000000004
+    },
+    {
+     "tenor": "10Y",
+     "rate": 0.0215
+    },
+    {
+     "tenor": "15Y",
+     "rate": 0.023
+    },
+    {
+     "tenor": "20Y",
+     "rate": 0.0235
+    },
+    {
+     "tenor": "30Y",
+     "rate": 0.0225
+    }
+   ],
+   "interpolation": "LOG_LINEAR_DF",
+   "method": "SEQUENTIAL"
+  },
+  "rates.ois.compound_dated": {
+   "convention": "SOFR",
+   "start": "2022-10-03",
+   "end": "2022-11-01",
+   "method": "NONE",
+   "shift_days": 0,
+   "fixings": [
+    {
+     "date": "2022-09-21",
+     "rate": 0.0225
+    },
+    {
+     "date": "2022-09-22",
+     "rate": 0.0299
+    },
+    {
+     "date": "2022-09-23",
+     "rate": 0.0299
+    },
+    {
+     "date": "2022-09-26",
+     "rate": 0.0299
+    },
+    {
+     "date": "2022-09-27",
+     "rate": 0.0298
+    },
+    {
+     "date": "2022-09-28",
+     "rate": 0.0298
+    },
+    {
+     "date": "2022-09-29",
+     "rate": 0.0296
+    },
+    {
+     "date": "2022-09-30",
+     "rate": 0.0298
+    },
+    {
+     "date": "2022-10-03",
+     "rate": 0.03
+    },
+    {
+     "date": "2022-10-04",
+     "rate": 0.0304
+    },
+    {
+     "date": "2022-10-05",
+     "rate": 0.0304
+    },
+    {
+     "date": "2022-10-06",
+     "rate": 0.0305
+    },
+    {
+     "date": "2022-10-07",
+     "rate": 0.0305
+    },
+    {
+     "date": "2022-10-11",
+     "rate": 0.0305
+    },
+    {
+     "date": "2022-10-12",
+     "rate": 0.0304
+    },
+    {
+     "date": "2022-10-13",
+     "rate": 0.0304
+    },
+    {
+     "date": "2022-10-14",
+     "rate": 0.0304
+    },
+    {
+     "date": "2022-10-17",
+     "rate": 0.0305
+    },
+    {
+     "date": "2022-10-18",
+     "rate": 0.0304
+    },
+    {
+     "date": "2022-10-19",
+     "rate": 0.0304
+    },
+    {
+     "date": "2022-10-20",
+     "rate": 0.0303
+    },
+    {
+     "date": "2022-10-21",
+     "rate": 0.0302
+    },
+    {
+     "date": "2022-10-24",
+     "rate": 0.0301
+    },
+    {
+     "date": "2022-10-25",
+     "rate": 0.0302
+    },
+    {
+     "date": "2022-10-26",
+     "rate": 0.0303
+    },
+    {
+     "date": "2022-10-27",
+     "rate": 0.0304
+    },
+    {
+     "date": "2022-10-28",
+     "rate": 0.0305
+    },
+    {
+     "date": "2022-10-31",
+     "rate": 0.0305
+    },
+    {
+     "date": "2022-11-01",
+     "rate": 0.0305
+    },
+    {
+     "date": "2022-11-02",
+     "rate": 0.0305
+    },
+    {
+     "date": "2022-11-03",
+     "rate": 0.038
+    },
+    {
+     "date": "2022-11-04",
+     "rate": 0.038
+    }
+   ]
+  }
+ },
+ "reference": {
+  "rates.ois.bootstrap": {
+   "pillars": [
+    {
+     "date": "2026-11-19",
+     "discount_factor": 0.9991807943650068
+    },
+    {
+     "date": "2026-12-14",
+     "discount_factor": 0.997618789542139
+    },
+    {
+     "date": "2027-02-12",
+     "discount_factor": 0.9939609880010526
+    },
+    {
+     "date": "2027-05-12",
+     "discount_factor": 0.9888433447909687
+    },
+    {
+     "date": "2027-11-12",
+     "discount_factor": 0.9792881221090861
+    },
+    {
+     "date": "2028-11-14",
+     "discount_factor": 0.9621077025177935
+    },
+    {
+     "date": "2029-11-14",
+     "discount_factor": 0.9453565613174705
+    },
+    {
+     "date": "2031-11-12",
+     "discount_factor": 0.9086167288534557
+    },
+    {
+     "date": "2033-11-14",
+     "discount_factor": 0.8680406595029004
+    },
+    {
+     "date": "2036-11-12",
+     "discount_factor": 0.8042612131003803
+    },
+    {
+     "date": "2041-11-13",
+     "discount_factor": 0.7039030892201983
+    },
+    {
+     "date": "2046-11-14",
+     "discount_factor": 0.6196603907598698
+    },
+    {
+     "date": "2056-11-14",
+     "discount_factor": 0.5087217489424133
+    }
+   ]
+  },
+  "rates.ois.compound_dated": {
+   "compounded_rate": 0.030413895735106715,
+   "accrual": 0.08055555555555556,
+   "interest": 0.0024500082675502632
+  }
+ },
+ "agreement": [
+  {
+   "output": "rates.ois.bootstrap: pillars",
+   "count": 13,
+   "largest_difference": 3.885780586188048e-15,
+   "last": {
+    "java": 0.5087217489424135,
+    "cpp": 0.5087217489424133,
+    "python": 0.5087217489424133,
+    "rust": 0.5087217489424135
+   }
+  },
+  {
+   "output": "rates.ois.compound_dated: compounded_rate",
+   "count": 1,
+   "largest_difference": 0.0,
+   "last": {
+    "java": 0.030413895735106715,
+    "cpp": 0.030413895735106715,
+    "python": 0.030413895735106715,
+    "rust": 0.030413895735106715
+   }
+  },
+  {
+   "output": "rates.ois.compound_dated: accrual",
+   "count": 1,
+   "largest_difference": 0.0,
+   "last": {
+    "java": 0.08055555555555556,
+    "cpp": 0.08055555555555556,
+    "python": 0.08055555555555556,
+    "rust": 0.08055555555555556
+   }
+  },
+  {
+   "output": "rates.ois.compound_dated: interest",
+   "count": 1,
+   "largest_difference": 0.0,
+   "last": {
+    "java": 0.0024500082675502632,
+    "cpp": 0.0024500082675502632,
+    "python": 0.0024500082675502632,
+    "rust": 0.0024500082675502632
+   }
+  }
+ ],
+ "evidence": {
+  "operations": [
+   "rates.ois.bootstrap",
+   "rates.ois.compound_dated"
+  ],
+  "cases": 81,
+  "by_source": {
+   "rates.ois.compound_dated: exact-rational, quantlib-1.44": 71,
+   "rates.ois.bootstrap: independent-replay, quantlib-1.44": 10
+  }
+ }
+}

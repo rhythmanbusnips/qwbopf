@@ -1,0 +1,441 @@
+{
+  "note": "Modules per stage and language, for the per-stage mutation report (plan 11.5.6). The stage D target is 80%: killed / (killed + survived), with unviable and non-building mutants left out. Python and Rust count a mutant killed if the unit tests or the golden cases catch it. C++ uses the golden cases only. Java uses PIT with the unit tests. 'suite' is the golden-file glob each mutant is checked against; '<lang>_suite' overrides it for one language (Python's xccy code sits in the shared cli/stage_d.py, so every stage D suite applies). Module lists come from the files the stage D branches added; extend this file when a stage adds modules. Stage E modules have the same names as conformance/quality/stage_e.json; a null target is skipped by the plan job. Suites match stage_e and stage_e_b file names. R6-14 (2026-11-12): stages A, F, G and I added; every stage is mutated by the weekly run (mutation-stage.yml loops over all stages). Paths follow the v0.8.0 file names; the G4 renames in R6 must update this file (test_stages_paths in conformance/mutation/check_stages.py fails on a target that matches no file). Stage J (2026-11-15): research_w3 (scenario shocks/replay, interpolation and surface holdout, drift in Rust/C++/Java) runs scen_j, interpbt_j and drift_j via the glob '[dis][cnr]*_j'; Python keeps drift in its own drift.py (module drift); term_curves runs termfin_j and liqcurve_j via '[lt][ie][qr]*_j'. Python roots, compounding and interp (H-0, 2026-11-18) take a python_suite list (comma-separated globs, a union in runner.py): the golden suites whose cases call that module, traced per suite with a profiler (python-h0-2026-11-18.md); with suite * each job hit the 120-minute limit. The stage I hedge_solvers suite widened to 'hedge*_[ij]' so hedgecut_j and hedgesign_j check the Stage J QP changes. Stage K (PR #58, 2026-11-19): the stage F frtb targets were globs (quantforge_core.frtb*, org.quantforge.risk.Frtb*, **/frtb*.rs) that swept the new stage K frtb_backtest file into stage F, scored against frtb_f goldens and a mutmut tests_dir that never reached it (mutmut exit 33, 'no tests'); they now name exactly the stage F files (python 'quantforge_core.frtb.*' is frtb.py alone; java is a comma-separated class list, as PIT targetClasses takes it; rust '**/frtb[!_]*rs' is frtb.rs, frtb2.rs, frtb3.rs), and frtb_backtest is its own stage K module on the btk_k goldens, with python/tests/test_frtb_backtest_kills.py in the mutmut tests_dir. Stage K round 2 (2026-11-20): the Python library files saccr.py, stage_k.py (wave 1 operations) and bermudan_k8.py are mapped as Python-only modules on the goldens whose cases call them (saccr_k; bt_k, e1_k, e2_k, idr_k, inc_k, lim_k, rich_k, trig_k; k8_k, e2_k), with python/tests/test_stage_k_kills.py in the mutmut tests_dir; their Rust, C++ and Java counterparts are not mapped yet (report row 'not mapped'). PU-1 (2026-11-22): the xva.sens.aad tape code (xva_aad.py, XvaAad.java, xva_aad.hpp, xva_aad.rs) was in no Java or C++ cell, and the Python and Rust stage G xva cells score it only against '*_g', which excludes aadadj_k; it is now its own stage K module xva_aad on the glob 'aad[at]*_k' (aadadj_k now, aadtiny_k once merged). 'goldens' names golden files a module's own operations write; check_stages.py fails if any language's suite misses one, and fails on a module that maps no language.",
+  "target": {
+    "A": 0.8,
+    "D": 0.8,
+    "E": 0.8,
+    "F": 0.8,
+    "G": 0.8,
+    "I": 0.8,
+    "J": 0.8,
+    "K": 0.8
+  },
+  "stages": {
+    "D": [
+      {
+        "module": "bonds",
+        "suite": "*bond*_d",
+        "java": "org.quantforge.pricing.Bonds",
+        "cpp": "cpp26/src/core/bonds.cpp",
+        "python": "quantforge_core.bonds*",
+        "rust": "**/bonds.rs"
+      },
+      {
+        "module": "credit",
+        "suite": "credit_d",
+        "java": "org.quantforge.pricing.Credit",
+        "cpp": "cpp26/src/core/credit.cpp",
+        "python": "quantforge_core.credit.*",
+        "rust": "**/credit.rs"
+      },
+      {
+        "module": "inflation",
+        "suite": "inflation_d",
+        "java": "org.quantforge.pricing.Inflation",
+        "cpp": "cpp26/src/core/inflation.cpp",
+        "python": "quantforge_core.inflation*",
+        "rust": "**/inflation.rs"
+      },
+      {
+        "module": "equity_d",
+        "suite": "*_d",
+        "java": "org.quantforge.pricing.EquityCurves",
+        "cpp": "cpp26/src/core/equity_carry.cpp",
+        "python": "quantforge_core.equity_curves*",
+        "rust": "**/equity_carry.rs"
+      },
+      {
+        "module": "curve_fits",
+        "suite": "*fit*_d",
+        "java": "org.quantforge.calibration.CurveFits",
+        "cpp": null,
+        "python": "quantforge_core.curve_fits*",
+        "rust": "**/curve_fits.rs"
+      },
+      {
+        "module": "rates_d",
+        "suite": "*_d",
+        "java": "org.quantforge.curves.RatesCurves",
+        "cpp": "cpp26/src/core/multicurve.cpp",
+        "python": "quantforge_core.overnight*",
+        "rust": "**/rates_overnight.rs"
+      },
+      {
+        "module": "xccy",
+        "suite": "xccy_d",
+        "java": "org.quantforge.curves.Xccy",
+        "cpp": null,
+        "python": "quantforge_core.cli.ops_fx*",
+        "python_suite": "*_d",
+        "rust": "**/xccy.rs"
+      },
+      {
+        "module": "misc_d",
+        "suite": "*_d",
+        "java": "org.quantforge.pricing.CmdtyMbs",
+        "cpp": "cpp26/src/core/rates_vol.cpp",
+        "python": "quantforge_core.caps_swaptions*",
+        "rust": "**/caps.rs"
+      },
+      {
+        "module": "misc_d_commodity",
+        "suite": "*_d",
+        "java": null,
+        "cpp": null,
+        "python": "quantforge_core.commodity*",
+        "rust": "**/commodity.rs"
+      },
+      {
+        "module": "misc_d_mbs",
+        "suite": "*_d",
+        "java": null,
+        "cpp": null,
+        "python": "quantforge_core.mbs*",
+        "rust": "**/mbs.rs"
+      },
+      {
+        "module": "compounding_d",
+        "suite": "compound_d",
+        "java": "org.quantforge.curves.DatedCompounding",
+        "cpp": null,
+        "python": "quantforge_core.overnight*",
+        "rust": null
+      }
+    ],
+    "E": [
+      {
+        "module": "surfaces_local_vol",
+        "suite": "surf_e",
+        "java": "org.quantforge.vol.Surfaces",
+        "cpp": "cpp26/src/core/arb_surface.cpp",
+        "python": "quantforge_core.arb_surface*",
+        "rust": "**/arb_surface.rs"
+      },
+      {
+        "module": "heston_slv",
+        "suite": "heston_e",
+        "java": "org.quantforge.vol.Heston*",
+        "cpp": "cpp26/src/core/heston.cpp",
+        "python": "quantforge_core.heston*",
+        "rust": "**/heston.rs"
+      },
+      {
+        "module": "fx_smile",
+        "suite": "fxs_e",
+        "java": "org.quantforge.vol.FxSmile",
+        "cpp": "cpp26/src/core/fx_smile.cpp",
+        "python": "quantforge_core.fx_smile*",
+        "rust": "**/fx_smile.rs"
+      },
+      {
+        "module": "exotics",
+        "suite": "*_e",
+        "java": "org.quantforge.pricing.Exotics",
+        "cpp": "cpp26/src/core/exotics.cpp",
+        "python": "quantforge_core.exotics*",
+        "rust": "**/exotics.rs"
+      },
+      {
+        "module": "rates_vol",
+        "suite": "ratesvol_e",
+        "java": "org.quantforge.pricing.RatesVol",
+        "cpp": "cpp26/src/core/rates_vol.cpp",
+        "python": "quantforge_core.rates_vol*",
+        "rust": "**/rates_vol.rs"
+      },
+      {
+        "module": "garch_varswap_vix",
+        "suite": "*_e",
+        "java": "org.quantforge.vol.Garch*",
+        "cpp": "cpp26/src/core/vol_stats.cpp",
+        "python": "quantforge_core.variance*",
+        "rust": "**/garch.rs"
+      },
+      {
+        "module": "correlation",
+        "suite": "corr_e",
+        "java": "org.quantforge.risk.Correlation",
+        "cpp": "cpp26/src/core/correlation.cpp",
+        "python": "quantforge_core.correlation*",
+        "rust": "**/corr.rs"
+      },
+      {
+        "module": "credit_options",
+        "suite": "creditopt_e",
+        "java": "org.quantforge.pricing.CreditOptions",
+        "cpp": "cpp26/src/core/credit_options.cpp",
+        "python": "quantforge_core.credit_options*",
+        "rust": "**/credit_options.rs"
+      }
+    ],
+    "F": [
+      {
+        "module": "joint_curves",
+        "suite": "joint_f",
+        "java": "org.quantforge.curves.JointSolver",
+        "cpp": "cpp26/src/core/joint.cpp",
+        "python": "quantforge_core.joint*",
+        "rust": "**/joint.rs"
+      },
+      {
+        "module": "curve_interp",
+        "suite": "*_f",
+        "java": "org.quantforge.curves.SmoothCurve",
+        "cpp": "cpp26/src/core/interp.cpp",
+        "python": "quantforge_core.curve_interp*",
+        "rust": "**/curve_interp.rs"
+      },
+      {
+        "module": "frtb",
+        "suite": "frtb_f*",
+        "java": "org.quantforge.risk.FrtbGirr,org.quantforge.risk.FrtbSbm,org.quantforge.risk.FrtbVegaCurvature",
+        "cpp": "cpp26/src/core/var_frtb.cpp",
+        "python": "quantforge_core.frtb.*",
+        "rust": "**/frtb[!_]*rs"
+      },
+      {
+        "module": "var_backtest",
+        "suite": "risk_f*",
+        "java": "org.quantforge.risk.PortfolioRisk",
+        "cpp": "cpp26/src/core/book_sensitivity.cpp",
+        "python": "quantforge_core.var_risk*",
+        "rust": "**/var.rs"
+      },
+      {
+        "module": "garch_vix",
+        "suite": "*_f",
+        "java": "org.quantforge.vol.VarianceStrip",
+        "cpp": "cpp26/src/core/vol_stats.cpp",
+        "python": "quantforge_core.variance*",
+        "rust": "**/vix.rs"
+      },
+      {
+        "module": "book",
+        "suite": "book_f",
+        "java": "org.quantforge.book.Book",
+        "cpp": "cpp26/src/core/book.cpp",
+        "python": "quantforge_core.book*",
+        "rust": "**/book.rs"
+      }
+    ],
+    "A": [
+      {
+        "module": "daycount",
+        "suite": "*",
+        "python_suite": "calibration,capswaption_d,csa_d,curve,curve_f,daycount,e1_calib,e1_rates_1,e1_rates_2,e1_risk,e1_usecase_1,jacobian_r6,joint_f,limit_order,ois,ois_d,ois_deep,outside_d,pnl_r2,projection,projection_deep,ratesvol_e,risk,risk_deep,risk_f3,risk_r2,rulings,rulings2_d,rulings_b,steps_d,usecases",
+        "java": "org.quantforge.core.DayCount",
+        "cpp": "cpp26/src/core/daycount.cpp",
+        "python": "quantforge_core.daycount*",
+        "rust": "**/daycount.rs"
+      },
+      {
+        "module": "compounding",
+        "suite": "*",
+        "python_suite": "compounding,e1_core,rulings",
+        "java": "org.quantforge.core.Compounding",
+        "cpp": "cpp26/src/core/compounding.cpp",
+        "python": "quantforge_core.compounding*",
+        "rust": "**/compounding.rs"
+      },
+      {
+        "module": "roots",
+        "suite": "*",
+        "python_suite": "root,rulings,rulings_b,e1_core",
+        "java": "org.quantforge.core.RootFinders",
+        "cpp": "cpp26/src/core/root.cpp",
+        "python": "quantforge_core.roots*",
+        "rust": "**/root.rs"
+      },
+      {
+        "module": "interp",
+        "suite": "*",
+        "python_suite": "interp,interpbt_j,e1_core,rulings",
+        "java": "org.quantforge.core.Interpolation",
+        "cpp": "cpp26/src/core/interp.cpp",
+        "python": "quantforge_core.interp*",
+        "rust": "**/interp.rs"
+      }
+    ],
+    "G": [
+      {
+        "module": "shortrate",
+        "suite": "*_g",
+        "java": "org.quantforge.pricing.ShortRate*",
+        "cpp": "cpp26/src/core/shortrate.cpp",
+        "python": "quantforge_core.shortrate*",
+        "rust": "**/shortrate.rs"
+      },
+      {
+        "module": "g2pp",
+        "suite": "g2pp_g",
+        "java": "org.quantforge.pricing.G2pp",
+        "cpp": null,
+        "python": "quantforge_core.shortrate*",
+        "rust": "**/shortrate.rs"
+      },
+      {
+        "module": "lmm",
+        "suite": "lmm*_g",
+        "java": "org.quantforge.pricing.Lmm",
+        "cpp": "cpp26/src/core/lmm.cpp",
+        "python": "quantforge_core.lmm*",
+        "rust": "**/lmm.rs"
+      },
+      {
+        "module": "bermudan_aad",
+        "suite": "aadladder_g",
+        "java": "org.quantforge.pricing.BermudanLadder",
+        "cpp": "cpp26/src/core/aad_ladder.cpp",
+        "python": "quantforge_core.aad_ladder*",
+        "rust": "**/bermudan_aad.rs"
+      },
+      {
+        "module": "xva",
+        "suite": "*_g",
+        "java": "org.quantforge.risk.Xva",
+        "cpp": "cpp26/src/core/exposure_lgm.cpp",
+        "python": "quantforge_core.xva*",
+        "rust": "**/xva*.rs"
+      },
+      {
+        "module": "mc_greeks",
+        "suite": "mcgreeks_g",
+        "java": "org.quantforge.risk.McGreeks",
+        "cpp": null,
+        "python": "quantforge_core.mc_greeks*",
+        "rust": "**/mc_greeks.rs"
+      }
+    ],
+    "I": [
+      {
+        "module": "hedge_solvers",
+        "suite": "hedge*_[ij]",
+        "java": "org.quantforge.hedging.LeastSquaresHedge",
+        "cpp": "cpp26/src/core/hedging.cpp",
+        "python": "quantforge_core.hedge_solvers*",
+        "rust": "**/hedge_solvers.rs"
+      },
+      {
+        "module": "hedge_cross",
+        "suite": "hedge*_i",
+        "java": "org.quantforge.hedging.CrossAssetHedge",
+        "cpp": "cpp26/src/core/hedging_cross_asset.cpp",
+        "python": "quantforge_core.cross_asset_hedge*",
+        "rust": "**/hedge_crossasset.rs"
+      },
+      {
+        "module": "hedge_credit_corr",
+        "suite": "hedge*_i",
+        "java": "org.quantforge.hedging.C*Hedge",
+        "cpp": "cpp26/src/core/hedging_credit_correlation.cpp",
+        "python": "quantforge_core.credit_correlation_hedges*",
+        "rust": "**/hedge_cross.rs"
+      },
+      {
+        "module": "hedge_dynamic",
+        "suite": "hedge*_i",
+        "java": "org.quantforge.hedging.DynamicHedge",
+        "cpp": "cpp26/src/core/hedging_dynamic.cpp",
+        "python": "quantforge_core.dynamic_hedge*",
+        "rust": "**/hedge_dynamic.rs"
+      },
+      {
+        "module": "hedge_select_slip",
+        "suite": "hedge*_i",
+        "java": "org.quantforge.hedging.InstrumentSelection",
+        "cpp": "cpp26/src/core/hedging_dynamic.cpp",
+        "python": "quantforge_core.slippage*",
+        "rust": "**/hedge.rs"
+      }
+    ],
+    "J": [
+      {
+        "module": "research_w3",
+        "suite": "[dis][cnr]*_j",
+        "java": "org.quantforge.research.StressDrift",
+        "cpp": "cpp26/src/core/research_w3.cpp",
+        "python": "quantforge_core.research_w3*",
+        "rust": "**/research_w3.rs"
+      },
+      {
+        "module": "drift",
+        "suite": "drift_j",
+        "python": "quantforge_core.drift*"
+      },
+      {
+        "module": "term_curves",
+        "suite": "[lt][ie][qr]*_j",
+        "java": "org.quantforge.curves.TermCurves",
+        "cpp": "cpp26/src/core/term_curves.cpp",
+        "python": "quantforge_core.term_curves*",
+        "rust": "**/term_curves.rs"
+      }
+    ],
+    "K": [
+      {
+        "module": "frtb_backtest",
+        "suite": "btk_k",
+        "java": "org.quantforge.risk.FrtbBacktest",
+        "cpp": "cpp26/src/core/frtb_backtest.cpp",
+        "python": "quantforge_core.frtb_backtest.*",
+        "rust": "**/frtb_backtest.rs"
+      },
+      {
+        "module": "saccr",
+        "suite": "saccr_k",
+        "python": "quantforge_core.saccr.*"
+      },
+      {
+        "module": "stage_k",
+        "suite": "bt_k,e1_k,e2_k,idr_k,inc_k,lim_k,rich_k,trig_k",
+        "python": "quantforge_core.stage_k.*"
+      },
+      {
+        "module": "bermudan_k8",
+        "suite": "k8_k,e2_k",
+        "python": "quantforge_core.bermudan_k8.*"
+      },
+      {
+        "module": "frtb_drc",
+        "suite": "drc_k",
+        "java": "org.quantforge.risk.FrtbDrc",
+        "cpp": "cpp26/src/core/frtb_drc.cpp",
+        "python": "quantforge_core.frtb_drc.*",
+        "rust": "**/frtb_drc.rs"
+      },
+      {
+        "module": "frtb_ima",
+        "suite": "ima_k",
+        "java": "org.quantforge.risk.FrtbIma",
+        "cpp": "cpp26/src/core/frtb_ima.cpp",
+        "python": "quantforge_core.frtb_ima.*",
+        "rust": "**/frtb_ima.rs"
+      },
+      {
+        "module": "cva_capital",
+        "suite": "cva_k,cva_ke,df_k,sacva_k,sacva_ke",
+        "java": "org.quantforge.risk.Cva",
+        "cpp": "cpp26/src/core/cva.cpp",
+        "python": "quantforge_core.cva.*",
+        "rust": "**/cva.rs"
+      },
+      {
+        "module": "leverage",
+        "suite": "lev_k,lev_ke,lex_k,lex_ke",
+        "java": "org.quantforge.risk.Leverage",
+        "cpp": "cpp26/src/core/leverage.cpp",
+        "python": "quantforge_core.leverage.*",
+        "rust": "**/leverage.rs"
+      },
+      {
+        "module": "xva_aad",
+        "suite": "aad[at]*_k",
+        "goldens": "aadadj_k",
+        "java": "org.quantforge.risk.XvaAad",
+        "cpp": "cpp26/include/quantforge/core/xva_aad.hpp",
+        "python": "quantforge_core.xva_aad.*",
+        "rust": "**/xva_aad.rs"
+      }
+    ]
+  }
+}

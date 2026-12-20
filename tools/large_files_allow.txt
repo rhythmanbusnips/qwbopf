@@ -1,0 +1,13 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Tracked files allowed over 1 MB (tools/check_hygiene.py, plan 13.2 E11). One path per line, with the reason.
+# Both are the numerical-limits stress goldens: each case carries a deliberately huge input (a multi-megabyte
+# document to hash, a 10^7-step integral). Minified JSON is still about 8 MB each, and generating the inputs from
+# a seed would change the conformance runners in all four languages, so they stay as data until stage G4 moves
+# the runners. They compress well in git packs.
+datasets/golden/core/limits.json
+datasets/golden/core/limit_order.json
+# R6-8: the n=200 hedge goldens carry full 200-instrument exposure matrices (1.35 MB); shrinking n would drop the large-n evidence the review asked for.
+datasets/golden/r6/hedgeqp_large_r6.json
+# lim_k (stage K, ruling KR-231): the E_LIMIT boundary case of core.store.bitemporal_query needs 100,001 records in one
+# input (about 15 MB compact); added at integration on k-r2, where check_hygiene first saw it.
+datasets/golden/stage_k/lim_k.json

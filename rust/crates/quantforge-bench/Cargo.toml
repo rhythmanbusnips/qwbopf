@@ -1,0 +1,31 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "quantforge-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# Bench-only crate (plan item G2): criterion microbenchmarks against the public quantforge-core API.
+[dependencies]
+quantforge-core = { path = "../quantforge-core" }
+
+[dev-dependencies]
+criterion = { version = "=0.8.2", default-features = false, features = ["cargo_bench_support"] }
+
+[[bench]]
+name = "micro"
+harness = false
+
+[lints]
+workspace = true
+
+# G-9 AAD cost ratio: median of 21 runs after 5 warm-ups, ladder over one pricing (<= 5).
+[[bench]]
+name = "aad_ladder"
+harness = false
+
+# H-5 p50/p99 harness (specifications/10-execution/library-interfaces.md section 3).
+[[bench]]
+name = "h5_latency"
+harness = false
